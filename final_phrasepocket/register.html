@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhrasePocket • Register</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:,">
+</head>
+
+<body data-page="register"><a class="skip-link" href="#main">Skip to content</a>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <nav class="drawer" id="drawer" aria-label="Mobile navigation">
+    <div class="drawer-header"><strong>PhrasePocket</strong><button class="close-btn" id="closeMenu"
+        aria-label="Close menu">✕</button></div>
+    <a href="index.html" data-nav="home">Home</a>
+    <a href="languages.html" data-nav="languages">Languages</a>
+    <a href="categories.html" data-nav="categories">Categories</a>
+    <a href="favorites.html" data-nav="favorites">Favorites</a>
+    <a href="quiz.html" data-nav="quiz">Quiz</a>
+    <a href="tips.html" data-nav="tips">Tips</a>
+    <a href="pronounce.html" data-nav="pronounce">Pronounce</a>
+    <a href="mistakes.html" data-nav="mistakes">Mistakes</a>
+    <a id="authLoginLinkDrawer" href="login.html" data-nav="login">Login</a>
+    <a id="authRegisterLinkDrawer" href="register.html" data-nav="register">Register</a>
+    <a id="authLogoutLinkDrawer" href="#" data-nav="logout" style="display:none;">Logout</a>
+
+
+
+  </nav>
+  <header class="header">
+    <div class="container">
+      <div class="header__row">
+        <button class="menu-btn is-disabled" type="button" aria-label="Menu disabled" aria-disabled="true" tabindex="-1"
+          style="display:none;"> ☰
+        </button>
+
+        <a class="brand" href="index.html" aria-label="Go to Home">
+          <!-- <img class="logo-img" src="assets/logo.svg" alt="PhrasePocket logo" width="44" height="44" /> -->
+          <div class="brand__text">
+            <div class="brand__name">PhrasePocket</div>
+            <div class="brand__tag">Traveler’s phrase companion</div>
+          </div>
+        </a>
+        <div class="pill" aria-live="polite"><span class="dot" id="onlineDot"></span><span
+            id="onlineLabel">Online</span></div>
+      </div>
+      <nav class="tabs" aria-label="Primary navigation"><a href="index.html" class="">Home</a>
+        <a href="languages.html" class="">Languages</a>
+        <a href="categories.html" class="">Categories</a>
+        <a href="favorites.html" class="">Favorites</a>
+        <a href="quiz.html" class="">Quiz</a>
+        <a href="tips.html" class="">Tips</a>
+        <a href="pronounce.html" class="">Pronounce</a>
+        <a href="mistakes.html" class="">Mistakes</a>
+        <a id="authLoginLinkTabs" href="login.html">Login</a>
+        <a id="authRegisterLinkTabs" href="register.html">Register</a>
+        <a id="authLogoutLinkTabs" href="#" style="display:none;">Logout</a>
+
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container" tabindex="-1">
+
+    <section class="hero">
+      <h1>Register</h1>
+      <p>Create an account to store your progress individually.</p>
+    </section>
+    <section class="card">
+      <form id="registerForm" novalidate>
+        <label for="regName">Name</label><input id="regName" type="text" placeholder="Your name" autocomplete="name"
+          required />
+        <label for="regEmail">Email</label><input id="regEmail" type="email" placeholder="you@example.com"
+          autocomplete="email" required />
+        <label for="regPassword">Password</label><input id="regPassword" type="password"
+          placeholder="Minimum 6 characters" autocomplete="new-password" required />
+        <label for="regConfirm">Confirm password</label><input id="regConfirm" type="password"
+          placeholder="Re-enter password" autocomplete="new-password" required />
+        <div class="actions"><button class="btn primary" type="submit">Create account</button>
+          <a class="btn secondary" href="login.html">I already have an account</a>
+        </div>
+        <div id="authMsg"></div>
+      </form>
+    </section>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js" defer></script>
+
+  <script>
+    // Register page uses shared auth from app.js
+    const form = document.getElementById("registerForm");
+    const msg = document.getElementById("authMsg");
+
+    function show(type, text) {
+      msg.className = type === "error" ? "alert error" : "alert success";
+      msg.textContent = text;
+      msg.style.marginTop = "12px";
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      msg.textContent = "";
+
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPassword").value;
+      const confirm = document.getElementById("regConfirm").value;
+
+      // Basic validation
+      if (!name) return show("error", "Please enter your name.");
+      if (!email || !email.includes("@")) return show("error", "Please enter a valid email.");
+      if (!password || password.length < 6) return show("error", "Password must be at least 6 characters.");
+      if (password !== confirm) return show("error", "Passwords do not match.");
+
+      const result = window.PP_AUTH.registerUser({ name, email, password });
+
+      if (!result.ok) {
+        return show("error", result.message);
+      }
+
+      show("success", "Account created successfully! Redirecting to login...");
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 800);
+    });
+  </script>
+</body>
+
+</html>

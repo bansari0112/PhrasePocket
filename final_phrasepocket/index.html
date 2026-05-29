@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhrasePocket • Home</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:,">
+</head>
+
+<body data-page="home"><a class="skip-link" href="#main">Skip to content</a>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <nav class="drawer" id="drawer" aria-label="Mobile navigation">
+    <div class="drawer-header"><strong>PhrasePocket</strong><button class="close-btn" id="closeMenu"
+        aria-label="Close menu">✕</button></div>
+    <a href="index.html" data-nav="home">Home</a>
+    <a href="languages.html" data-nav="languages">Languages</a>
+    <a href="categories.html" data-nav="categories">Categories</a>
+    <a href="favorites.html" data-nav="favorites">Favorites</a>
+    <a href="quiz.html" data-nav="quiz">Quiz</a>
+    <a href="tips.html" data-nav="tips">Tips</a>
+    <a href="pronounce.html" data-nav="pronounce">Pronounce</a>
+    <a href="mistakes.html" data-nav="mistakes">Mistakes</a>
+    <a id="authLoginLinkDrawer" href="login.html" data-nav="login">Login</a>
+    <a id="authRegisterLinkDrawer" href="register.html" data-nav="register">Register</a>
+    <a id="authLogoutLinkDrawer" href="#" data-nav="logout" style="display:none;">Logout</a>
+
+
+
+  </nav>
+  <header class="header">
+    <div class="container">
+      <div class="header__row">
+        <button class="menu-btn" id="openMenu" aria-label="Open menu">☰</button>
+        <a class="brand" href="index.html" aria-label="Go to Home">
+          <img class="logo-img" src="assets/logo.svg" alt="PhrasePocket logo" width="44" height="44" />
+          <div class="brand__text">
+            <div class="brand__name">PhrasePocket</div>
+            <div class="brand__tag">Traveler’s phrase companion</div>
+          </div>
+        </a>
+        <div class="pill" aria-live="polite"><span class="dot" id="onlineDot"></span><span
+            id="onlineLabel">Online</span></div>
+      </div>
+      <nav class="tabs" aria-label="Primary navigation"><a href="index.html" class="active">Home</a>
+        <a href="languages.html" class="">Languages</a>
+        <a href="categories.html" class="">Categories</a>
+        <a href="favorites.html" class="">Favorites</a>
+        <a href="quiz.html" class="">Quiz</a>
+        <a href="tips.html" class="">Tips</a>
+        <a href="pronounce.html" class="">Pronounce</a>
+        <a href="mistakes.html" class="">Mistakes</a>
+        <a id="authLoginLinkTabs" href="login.html">Login</a>
+        <a id="authRegisterLinkTabs" href="register.html">Register</a>
+        <a id="authLogoutLinkTabs" href="#" style="display:none;">Logout</a>
+
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container" tabindex="-1">
+
+    <section class="hero">
+      <h1>Learn phrases you’ll actually use while traveling.</h1>
+      <p>Pick a language, explore categories, listen to pronunciation, and save your go‑to phrases.</p>
+    </section>
+    <section class="card">
+      <h2>Quick actions</h2>
+      <div class="actions">
+        <a class="btn primary" href="categories.html">Browse categories</a>
+        <a class="btn secondary" href="quiz.html">Start quiz</a>
+        <a class="btn" href="favorites.html">View favorites</a>
+      </div>
+      <p class="tip">Tip: Your selections and progress are saved per account when you’re logged in.</p>
+    </section>
+    <details class="accordion" open>
+      <summary>Filters <span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <label for="langSelect">Learning language</label><select id="langSelect"></select>
+        <label for="catSelect">Category</label><select id="catSelect"></select>
+        <label for="searchInput">Quick search</label><input id="searchInput" type="search"
+          placeholder="e.g., water, help, Wi‑Fi" />
+        <p class="tip">Search works across English and translated phrases.</p>
+        <div class="actions"><a class="btn secondary" href="categories.html">Open Categories</a></div>
+      </div>
+    </details>
+    <details class="accordion">
+      <summary>Progress <span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p id="progressText">0 / 0</p>
+        <div class="actions"><button class="btn" id="resetProgressBtn">Reset progress</button></div>
+        <p class="tip">Progress is tracked per user account (or locally if not logged in).</p>
+      </div>
+    </details>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/app.js" defer></script>
+</body>
+
+</html>
